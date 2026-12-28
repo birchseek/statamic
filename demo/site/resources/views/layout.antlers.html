@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ seo_title ?? title ?? 'Statamic articles by BirchSeek' }}</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header><a href="/">Statamic articles by BirchSeek</a></header>
+  <main>{{ template_content }}</main>
+  <footer>
+    <p>This site runs <a href="https://statamic.com">Statamic</a>. <a href="https://birchseek.com">BirchSeek</a> wrote the articles, checked their sources and delivered them with its <a href="https://github.com/birchseek/statamic">Statamic add-on</a>.</p>
+  </footer>
+</body>
+</html>

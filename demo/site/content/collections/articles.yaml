@@ -1,0 +1,11 @@
+title: Articles
+route: '/{slug}'
+date: true
+date_behavior:
+  past: public
+  future: private
+sort_dir: desc
+taxonomies:
+  - topics
+template: articles/show
+layout: layout

@@ -1,0 +1,10 @@
+<h1>Articles about Statamic</h1>
+<p class="lead">Each article on this page came from BirchSeek to Statamic through the add-on: text, images, topics, SEO fields and structured data.</p>
+<ul class="list">
+  {{ collection:articles sort="date:desc" }}
+    <li>
+      <a href="{{ url }}">{{ if featured_image }}<img src="{{ glide:featured_image width="640" height="336" fit="crop" format="webp" }}" alt="{{ featured_image:alt }}" width="640" height="336">{{ /if }}<strong>{{ title }}</strong></a>
+      <p>{{ excerpt }}</p>
+    </li>
+  {{ /collection:articles }}
+</ul>
