@@ -1,6 +1,6 @@
 <article>
-  <h1>{{ title }}</h1>
+  <h1>{{ title | entities }}</h1>
   <p class="meta"><time datetime="{{ date format="Y-m-d" }}">{{ date format="j F Y" }}</time></p>
-  {{ if featured_image }}<img src="{{ featured_image:url }}" alt="{{ featured_image:alt }}">{{ /if }}
+  {{ if featured_image }}<img src="{{ featured_image:url }}" alt="{{ featured_image:alt | entities }}">{{ /if }}
   {{ content }}
 </article>

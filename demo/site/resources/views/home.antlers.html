@@ -3,8 +3,8 @@
 <ul class="list">
   {{ collection:articles sort="date:desc" }}
     <li>
-      <a href="{{ url }}">{{ if featured_image }}<img src="{{ glide:featured_image width="640" height="336" fit="crop" format="webp" }}" alt="{{ featured_image:alt }}" width="640" height="336">{{ /if }}<strong>{{ title }}</strong></a>
-      <p>{{ excerpt }}</p>
+      <a href="{{ url }}">{{ if featured_image }}<img src="{{ glide:featured_image width="640" height="336" fit="crop" format="webp" }}" alt="{{ featured_image:alt | entities }}" width="640" height="336">{{ /if }}<strong>{{ title | entities }}</strong></a>
+      <p>{{ excerpt | entities }}</p>
     </li>
   {{ /collection:articles }}
 </ul>
