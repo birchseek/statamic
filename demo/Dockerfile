@@ -2,7 +2,7 @@
 FROM composer:2 AS build
 WORKDIR /app
 RUN composer create-project statamic/statamic . "^6.0" --no-interaction --no-scripts --ignore-platform-reqs --prefer-dist \
-  && composer require birchseek/statamic-birchseek --no-interaction --no-scripts --ignore-platform-reqs \
+  && composer require "birchseek/statamic-birchseek:^1.0.1" --no-interaction --no-scripts --ignore-platform-reqs \
   && composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader \
   && rm -rf content resources/blueprints resources/views .env database/*.sqlite
 COPY site/ ./

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
  */
 final class Receiver
 {
-    private const NAME = 'statamic/1.0.0';
+    private const NAME = 'statamic/1.0.1';
 
     public function __construct(
         private readonly Settings $settings,

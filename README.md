@@ -34,6 +34,9 @@ composer require birchseek/statamic-birchseek
 | Language | The site with the same locale, on a multi-site |
 | Structured data | JSON-LD in the head of the page |
 
+The text from BirchSeek starts with the title as an h1. The add-on takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 The add-on uses the fields that your blueprint has. When it selects the wrong one, type the handle on the
 **Fields** tab.
 

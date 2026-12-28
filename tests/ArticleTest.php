@@ -37,6 +37,28 @@ final class ArticleTest extends TestCase
     }
 
     /**
+     * @return iterable<string, array{string, string, string, string}>
+     */
+    public static function headings(): iterable
+    {
+        yield 'the title' => ["Tom & Jerry's", 'html', "<h1>Tom &amp; jerry's</h1>\n<p>Text</p>", '<p>Text</p>'];
+        yield 'another h1' => ['Title', 'html', '<h1>Other</h1><p>Text</p>', '<h1>Other</h1><p>Text</p>'];
+        yield 'a later h1' => ['Title', 'html', '<p>Text</p><h1>Title</h1>', '<p>Text</p><h1>Title</h1>'];
+        yield 'the title in Markdown' => ['Learn C#', 'markdown', "# learn C# ##\n\nText", 'Text'];
+        yield 'an entity in Markdown' => ['Use <b> & co', 'markdown', "# Use &lt;b> & co\n\nText", 'Text'];
+        yield 'another h1 in Markdown' => ['Title', 'markdown', "# Other\n\nText", "# Other\n\nText"];
+        yield 'an h2 in Markdown' => ['Title', 'markdown', "## Title\n\nText", "## Title\n\nText"];
+    }
+
+    #[DataProvider('headings')]
+    public function test_takes_out_an_opening_h1_that_repeats_the_title(string $title, string $field, string $body, string $expected): void
+    {
+        $article = Article::fromPayload(['title' => $title, $field => $body] + self::VALID);
+
+        self::assertSame($expected, $article->$field);
+    }
+
+    /**
      * @return iterable<array{mixed}>
      */
     public static function invalid(): iterable
